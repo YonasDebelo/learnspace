@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnSpace</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <a href="#"><img src="images/logo.png" alt="LearnSpace Logo">LearnSpace</a>
+        </div>
+ <button id="mobile-menu-btn" class="hamburger-btn" aria-label="Toggle navigation">
+<span class="bar"></span>
+<span class="bar"></span>
+<span class="bar"></span>
+        
+</button>
+        <nav class="nav">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#course-catalog">Courses</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-description">
+                <h1>Welcome to LearnSpace</h1>
+                <p>Your journey to learning starts here.</p>
+                <a href="#course-catalog">Explore Courses</a>
+            </div>
+            <figure class="hero-illustration">
+                <img src="images/hero-illustration1.jpg" alt="LearnSpace Hero Illustration">
+            </figure>
+        </section>
+
+        <!-- Progress Bar -->
+        <section class="learning-progress" id="my-learning">
+            <h2>Continue Learning</h2>
+            <p>Track your progress and pick up where you left off.</p>
+            <div class="progress-list">
+                <article class="learning-card">
+                    <div class="learning-card-header">
+                        <h3 id="html-progress-title">HTML and CSS Foundations</h3>
+                        <span class="progress-percent">75%</span>
+                    </div>
+                    <p>Module 4: Responsive CSS Grid & Flexbox Layouts</p>
+
+                    <!-- Custom Progress Bar Component -->
+                    <div class="progress-track" role="progressbar" aria-valuenow="75" aria-valuemin="0"
+                        aria-valuemax="100" aria-label="Progress for HTML and CSS Foundations">
+                        <div class="progress-fill" style="width: 75%;"></div>
+                    </div>
+
+                    <a href="#html-progress-title" class="continue-learning">Continue Lesson &RightArrow;</a>
+                </article>
+
+                <article class="learning-card">
+                    <div class="learning-card-header">
+                        <h3 id="design-progress-title">Responsive Web Design</h3>
+                        <span class="progress-percent">60%</span>
+                    </div>
+                    <p>Module 3: Mobile-First Media Queries</p>
+
+                    <!-- Custom Progress Bar Component -->
+                    <div class="progress-track" role="progressbar" aria-valuenow="60" aria-valuemin="0"
+                        aria-valuemax="100" aria-label="Progress for Responsive Web Design">
+                        <div class="progress-fill" style="width: 60%;"></div>
+                    </div>
+
+                    <a href="#design-progress-title" class="continue-learning">Continue Lesson &RightArrow;</a>
+                </article>
+
+                <article class="learning-card">
+                    <div class="learning-card-header">
+                        <h3 id="js-progress-title">JavaScript Essentials</h3>
+                        <span class="progress-percent">40%</span>
+                    </div>
+                    <p>Module 2: DOM Manipulation and Event Handling</p>
+
+                    <!-- Custom Progress Bar Component -->
+                    <div class="progress-track" role="progressbar" aria-valuenow="40" aria-valuemin="0"
+                        aria-valuemax="100" aria-label="Progress for JavaScript Essentials">
+                        <div class="progress-fill" style="width: 40%;"></div>
+                    </div>
+
+                    <a href="#js-progress-title" class="continue-learning">Continue Lesson &RightArrow;</a>
+                </article>
+
+                <article class="learning-card">
+                    <div class="learning-card-header">
+                        <h3 id="python-progress-title">Python for Data Science</h3>
+                        <span class="progress-percent">80%</span>
+                    </div>
+                    <p>Module 1: Introduction to Python</p>
+
+                    <!-- Custom Progress Bar Component -->
+                    <div class="progress-track" role="progressbar" aria-valuenow="80" aria-valuemin="0"
+                        aria-valuemax="100" aria-label="Progress for Python for Data Science">
+                        <div class="progress-fill" style="width: 80%;"></div>
+                    </div>
+
+                    <a href="#python-progress-title" class="continue-learning">Continue Lesson &RightArrow;</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Course Catalog -->
+        <section class="course-catalog" id="course-catalog">
+            <h2>Our Courses</h2>
+            <p>Explore our wide range of courses.</p>
+
+            <div class="catalog-layout">
+                <aside class="sidebar">
+                    <h3>Filters</h3>
+                    <form>
+                        <label for="search">Search Courses:</label>
+                        <input type="search" id="search" placeholder="Search courses...">
+                        <input type="submit" value="Search">
+
+                        <fieldset>
+
+                            <legend>Category</legend>
+
+                            <input type="checkbox" id="web-development" name="category" value="web-development">
+                            <label for="web-development">Web Development</label><br>
+                            <input type="checkbox" id="data-science" name="category" value="data-science">
+                            <label for="data-science">Data Science</label><br>
+                            <input type="checkbox" id="design" name="category" value="design">
+                            <label for="design">Design</label><br>
+
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Level</legend>
+
+                            <input type="radio" id="beginner" name="level" value="beginner">
+                            <label for="beginner">Beginner</label><br>
+                            <input type="radio" id="intermediate" name="level" value="intermediate">
+                            <label for="intermediate">Intermediate</label><br>
+                            <input type="radio" id="advanced" name="level" value="advanced">
+                            <label for="advanced">Advanced</label><br>
+
+                        </fieldset>
+                    </form>
+                </aside>
+
+                <div class="course-results">
+                    <div class="course-list" id="course-list-container">
+                       
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 LearnSpace. All rights reserved.</p>
+    </footer>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

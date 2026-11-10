@@ -1,0 +1,563 @@
+
+
+:root {
+    /* Colors */
+    --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
+    --color-text: #172033;
+    --color-muted: #64748b;
+    --color-background: #f8fafc;
+    --color-surface: #ffffff;
+    --color-border: #e2e8f0;
+    --color-badge: #dbeafe;
+     --color-success: #10b981;
+    --color-success-light: #34d399;
+
+    /* Spacing */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+
+    /* Corners */
+    --radius-xs: 0.25rem; /* 4px: gives a crisp rounded-rectangle look instead of a full pill */
+    --radius-sm: 0.5rem;
+    --radius-md: 1rem;
+    --radius-lg: 1.25rem;
+
+   
+    
+}
+
+
+/* Apply predictable box sizing to every element */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Base document styles */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+/* Make images behave predictably */
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* Remove default figure spacing */
+figure {
+    margin: 0;
+}
+
+/* Establish consistent heading spacing */
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-md);
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+    gap: var(--space-2xl);
+    margin: 0;
+    padding: 0;
+}
+
+@media screen and (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav ul {
+        flex-direction: column;
+        gap: var(--space-xs);
+    }
+
+}
+
+.nav a {
+    text-decoration: none;
+    color: var(--color-muted);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav a:hover {
+    color: var(--color-primary);
+}
+
+/* Brand */
+.logo a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    text-decoration: none;
+    color: var(--color-text);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+
+.logo img {
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: contain;
+}
+
+
+/* Hero section */
+.hero-section {
+    display: flex;
+    padding: var(--space-xl);
+    background-color: var(--color-background);
+    align-items: center;
+    justify-content: space-between;
+    margin: var(--space-2xl) 0;
+}
+
+.hero-illustration {
+    max-width: 50%;
+    height: auto;
+    margin: 0;
+
+}
+.hero-illustration img {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius-md);
+
+}
+
+@media screen and (max-width: 768px) {
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--space-lg);
+    }
+
+    .hero-illustration {
+        max-width: 100%;
+    }
+}
+
+.hero-description p {
+    font-size: 1.125rem;
+    color: var(--color-muted);
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+}
+
+.hero-description h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: var(--space-md);
+}
+
+.hero-description a {
+    display: inline-block;
+    text-decoration: none;
+    padding: var(--space-md) var(--space-lg);
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.hero-description a:hover {
+    background-color: var(--color-primary-hover);
+}
+
+/* Course Catalog */
+.course-catalog {
+    padding: var(--space-xl);
+    background-color: var(--color-background);
+    border-radius: var(--radius-lg);
+    
+}
+.course-catalog h2 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    margin-bottom: var(--space-lg);
+    text-align: center;
+}
+.course-catalog > p {
+    font-size: clamp(1rem, 2.5vw, 1.125rem);
+    color: var(--color-muted);
+    margin-bottom: var(--space-lg);
+    text-align: center;
+}
+.catalog-layout {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr);
+     gap: var(--space-2xl);
+    
+}
+.course-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+     gap: var(--space-lg);
+}
+
+@media screen and (max-width: 768px) {
+    .catalog-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .course-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Course Card */
+.course-card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-lg);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+.card-image-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-md);
+}
+
+.card-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+       transition: transform 0.3s ease;
+}
+.card-image-container img:hover {
+    transform: scale(1.05);
+ 
+}
+.course-badge {
+    align-self: flex-start;
+    background-color: var(--color-badge);
+    color: var(--color-primary);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: var(--space-xs);
+}
+.course-card h3{
+    margin: 0;
+    font-size: 1.125rem;
+    margin-bottom: var(--space-xs);
+}
+.course-card p{
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    margin-bottom: var(--space-md);
+}
+.course-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    margin-bottom: var(--space-md);
+
+}
+.course-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: var(--space-md); 
+    border-top: 1px solid var(--color-border);
+}
+.course-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text);
+}
+.enroll-button {
+    text-decoration: none;
+    padding: var(--space-sm) var(--space-md);
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color 0.5s ease, transform 0.3s ease;
+}
+.enroll-button:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px)
+}
+
+
+/* Sidebar */
+.sidebar{
+    background-color: var(--color-surface);
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    align-self: start;
+}
+.sidebar form{
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+.sidebar input[type="search"]{
+    width: 100%;
+    padding: var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+.sidebar input[type="submit"]{
+    padding: var(--space-sm) var(--space-md);
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+.sidebar input[type="submit"]:hover{
+    background-color: var(--color-primary-hover);
+}
+
+.sidebar fieldset{
+    border: none;
+    padding: 0;
+    margin: 0;
+    padding-top: var(--space-md);
+}
+.sidebar legend{
+    font-weight: 600;
+    margin-bottom: var(--space-md);
+    border-bottom: 1px solid var(--color-border); 
+    padding-bottom: var(--space-xs); 
+    width: 100%;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--color-surface);
+    padding: var(--space-lg);
+    text-align: center;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-muted);
+    margin-top: var(--space-2xl);
+}
+.footer p{
+    margin: 0;
+    font-size: 0.875rem;
+}
+/* Learning Progress Section */
+.learning-progress {
+    padding: var(--space-xl);
+    background-color: var(--color-background);
+}
+
+.learning-progress h2 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    margin-bottom: var(--space-sm);
+    text-align: center;
+}
+
+.learning-progress > p {
+    font-size: clamp(1rem, 2.5vw, 1.125rem);
+    color: var(--color-muted);
+    margin-bottom: var(--space-xl);
+    text-align: center;
+}
+
+.progress-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(280px, 1fr));
+    gap: var(--space-lg);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 768px) {
+    .progress-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Learning Card Component */
+.learning-card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-lg);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.learning-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.learning-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xs);
+}
+
+.learning-card h3 {
+    font-size: 1.125rem;
+    margin: 0;
+}
+
+.progress-percent {
+    font-weight: 700;
+    color: var(--color-success);
+    font-size: 0.95rem;
+}
+
+.learning-card p {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    margin-bottom: var(--space-md);
+}
+
+/* Modern Custom Progress Bar Styling */
+.progress-track {
+    width: 100%;
+    height: 0.75rem;
+    background-color: var(--color-border);
+    border-radius: var(--radius-xs);
+    overflow: hidden;
+    margin-bottom: var(--space-lg);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-success), var(--color-success-light));
+    border-radius: var(--radius-xs);
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Continue Link */
+.continue-learning {
+    margin-top: auto;
+    text-decoration: none;
+    color: var(--color-primary);
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: color 0.3s ease;
+}
+
+.continue-learning:hover {
+    color: var(--color-primary-hover);
+    text-decoration: underline;
+}
+
+.hamburger-btn{
+    display: none;
+    background:transparent;
+    border:none;
+}
+@media screen and (max-width: 768px) {
+    .hamburger-btn{
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+  .header {
+    position: relative; /* Ensures the nav dropdown is positioned relative to the header */
+    display: flex;
+    flex-direction: row; /* Forces them onto the same horizontal line */
+    flex-wrap: nowrap; /* Prevents the button from being pushed down */
+    justify-content: space-between;
+    align-items: center;
+}
+    .nav{
+        display:none;
+        width:100%;
+    }
+    /* When the nav has the active class, show it as a dropdown */
+.nav.active {
+    display: block; 
+    position: absolute;
+    top: 100%; /* Pushes it directly below the header */
+    left: 0;
+    width: 100%;
+    background-color: var(--color-background); /* Or use your CSS variable for background */
+    padding: 1rem 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+}
+
+/* Stack the links vertically */
+.nav.active ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+/* Hide the middle line */
+.hamburger-btn.open .bar:nth-child(2) {
+    opacity: 0;
+}
+
+/* Rotate the top line down */
+.hamburger-btn.open .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+/* Rotate the bottom line up */
+.hamburger-btn.open .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+}
+.hamburger-btn .bar{
+    width: 25px;
+    height: 3px;
+    background-color: var(--color-text);
+    transition: all 0.2s ease;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
